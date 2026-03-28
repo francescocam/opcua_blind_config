@@ -1,0 +1,73 @@
+# opcua-blind-config
+
+Interactive terminal app for controlling motorised window blinds via an OPC UA server.
+
+## Requirements
+
+- Python 3.9+
+- [pipx](https://pipx.pypa.io/)
+
+## Installation
+
+```bash
+pipx install .
+```
+
+This installs the `blind-config` command.
+
+## Configuration
+
+On first run, a default config is created at:
+
+```
+~/.config/opcua_blind_config/blinds.yaml
+```
+
+Edit this file to set your server address and blind names:
+
+```yaml
+server: '192.168.x.x'
+port: '4840'
+
+first_floor:
+  - b_FF_mstr_rm_right
+  - b_FF_artemis_gst_rm_b2
+  # ...
+
+ground_floor:
+  - b_GF_kitchen_fw
+  # ...
+```
+
+To use a custom config file:
+
+```bash
+blind-config --config /path/to/blinds.yaml
+```
+
+## Usage
+
+```bash
+blind-config
+```
+
+1. Select one or more blinds with `space`, confirm with `enter`
+2. Select an action from the menu
+3. For `set_position`, enter an integer value when prompted
+4. Results print immediately; the app loops back for another selection
+5. Exit with `Ctrl-C` or submit an empty blind selection
+
+## Available Actions
+
+| Action | Description |
+|--------|-------------|
+| `block_status` | Print whether each blind is blocked or unblocked |
+| `block` | Block the blind (disable movement) |
+| `unblock` | Unblock the blind |
+| `get_position` | Read and print the current position |
+| `get_runtime` | Read and print the full-open travel time |
+| `set_position` | Write a new position value (Int16) |
+
+## License
+
+MIT — Francesco Camisa
