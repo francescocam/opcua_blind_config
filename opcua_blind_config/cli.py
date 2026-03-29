@@ -30,7 +30,7 @@ def resolve_config(path=None):
         return cwd_config
     # First run: copy bundled default to user config dir
     USER_CONFIG.parent.mkdir(parents=True, exist_ok=True)
-    bundled = resources.files('opcua_blind_config').joinpath('../blinds.yaml')
+    bundled = resources.files('opcua_blind_config').joinpath('blinds.yaml')
     shutil.copy(str(bundled), USER_CONFIG)
     print(f'Created default config at {USER_CONFIG}')
     return USER_CONFIG
@@ -49,21 +49,21 @@ async def main(config_path=None):
     )
 
     while True:
-        selected = questionary.checkbox(
+        selected = await questionary.checkbox(
             'Select blinds (space=toggle, enter=confirm, Ctrl-C=quit):',
             choices=choices,
-        ).ask()
+        ).ask_async()
 
         if not selected:
             break
 
-        action = questionary.select('Select action:', choices=ACTIONS).ask()
+        action = await questionary.select('Select action:', choices=ACTIONS).ask_async()
         if action is None:
             break
 
         position_value = None
         if action == 'set_position':
-            raw = questionary.text('Enter position value (integer):').ask()
+            raw = await questionary.text('Enter position value (integer):').ask_async()
             if raw is None:
                 continue
             try:

@@ -1,6 +1,6 @@
 [build-system]
 requires = ["setuptools>=68", "wheel"]
-build-backend = "setuptools.backends.legacy:build"
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "opcua-blind-config"
@@ -11,6 +11,9 @@ dependencies = [
     "questionary",
     "pyyaml",
 ]
+
+[tool.setuptools.package-data]
+opcua_blind_config = ["blinds.yaml"]
 
 [project.scripts]
 blind-config = "opcua_blind_config.cli:run"

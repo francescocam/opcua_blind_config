@@ -48,12 +48,12 @@ class Blind:
     async def set_position(self, value):
         try:
             async with Client(self._url) as client:
-                await client.get_node(self.full_node(node_new_position_end)).set_attribute(
+                await client.get_node(self.full_node(node_new_position_end)).write_attribute(
                     ua.AttributeIds.Value, ua.DataValue(ua.Variant(value, ua.VariantType.Int16)))
-                await client.get_node(self.full_node(node_reset_end)).set_attribute(
+                await client.get_node(self.full_node(node_reset_end)).write_attribute(
                     ua.AttributeIds.Value, ua.DataValue(True))
                 await asyncio.sleep(.7)
-                await client.get_node(self.full_node(node_reset_end)).set_attribute(
+                await client.get_node(self.full_node(node_reset_end)).write_attribute(
                     ua.AttributeIds.Value, ua.DataValue(False))
         except Exception as e:
             _logger.warning(f'received exception: {e}')
@@ -73,7 +73,7 @@ class Blind:
     async def _change_block(self, value):
         try:
             async with Client(self._url) as client:
-                await client.get_node(self.full_node(node_no_block_end)).set_attribute(
+                await client.get_node(self.full_node(node_no_block_end)).write_attribute(
                     ua.AttributeIds.Value, ua.DataValue(ua.Variant(value, ua.VariantType.Boolean)))
         except Exception as e:
             _logger.warning(f'received exception: {e}')

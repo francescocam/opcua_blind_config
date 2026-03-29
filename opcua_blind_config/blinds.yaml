@@ -1,0 +1,36 @@
+server: '192.168.x.x'
+port: '4840'
+
+first_floor:
+  - b_FF_artemis_gst_rm_b2
+  - b_FF_artemis_gst_rm_b1_3
+  - b_FF_artemis_gst_rm_fw
+  - b_FF_wi_closet_b2
+  - b_FF_wi_closet_b1_3
+  - b_FF_wi_closet_fw
+  - b_FF_mstr_rm_right
+  - b_FF_mstr_rm_left
+  - b_FF_mstr_brm_b1_2
+  - b_FF_ctr_hway_fw
+  - b_FF_hera_gst_rm_b2
+  - b_FF_hera_gst_rm_b1_3
+  - b_FF_hera_gst_rm_fw
+  - b_FF_artemis_gst_brm_b1
+  - b_FF_athena_gst_rm_b1_2
+  - b_FF_athena_gst_brm_b1
+
+ground_floor:
+  - b_GF_kitchen_fw
+  - b_GF_kitchen_right
+  - b_GF_kitchen_left
+  - b_GF_lng_brm_b1_2
+  - b_GF_lndr_rm_b1
+  - b_GF_lndr_rm_fw
+  - b_GF_office_b1
+  - b_GF_office_fw
+  - b_GF_srvr_rm_b1
+  - b_GF_gym_b1_2
+  - b_GF_gym_brm_b1
+  - b_GF_lounge_b3
+  - b_GF_lounge_b2
+  - b_GF_lounge_b1
