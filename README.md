@@ -4,16 +4,52 @@ Interactive terminal app for controlling motorised window blinds via an OPC UA s
 
 ## Requirements
 
-- Python 3.9+
-- [pipx](https://pipx.pypa.io/)
+- Python 3.12 for local development in this repository
+- `pyenv`, `pyenv-virtualenv`, and `pipenv`
+- Python 3.9+ if installing the package only
 
-## Installation
+## Local Development Setup
+
+```bash
+pyenv install 3.12.11
+pyenv virtualenv 3.12.11 opcua_blind_config
+pyenv local opcua_blind_config
+pipenv sync --dev
+```
+
+The committed `.python-version` should activate the `opcua_blind_config` virtualenv when you enter the repository. Verify the environment before installing or running tools:
+
+```bash
+python --version
+pyenv which python
+pyenv version
+```
+
+Expected Python version: `3.12.11`.
+
+Run the app from the development environment:
+
+```bash
+blind-config
+```
+
+Run tests:
+
+```bash
+python -m pytest
+```
+
+At the moment the repository has no tests, so pytest runs but reports that it collected zero items.
+
+## End-User Installation
+
+For normal CLI use outside the development environment, install with [pipx](https://pipx.pypa.io/):
 
 ```bash
 pipx install .
 ```
 
-This installs the `blind-config` command.
+This installs the `blind-config` command in an isolated pipx environment.
 
 ## Configuration
 
@@ -70,4 +106,4 @@ blind-config
 
 ## License
 
-MIT — Francesco Camisa
+MIT - Francesco Camisa

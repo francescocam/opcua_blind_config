@@ -15,5 +15,8 @@ dependencies = [
 [tool.setuptools.package-data]
 opcua_blind_config = ["blinds.yaml"]
 
+[tool.setuptools.packages.find]
+include = ["opcua_blind_config*"]
+
 [project.scripts]
 blind-config = "opcua_blind_config.cli:run"
