@@ -1,0 +1,89 @@
+#!/bin/sh
+set -eu
+
+PROJECT_ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+VERSION_FILE="$PROJECT_ROOT/.python-version"
+
+fail() {
+  echo "project-pipenv: $*" >&2
+  exit 1
+}
+
+physical_directory() {
+  CDPATH= cd -P -- "$1" 2>/dev/null && pwd
+}
+
+if [ "$#" -eq 0 ]; then
+  echo "Usage: ./project-pipenv <pipenv arguments>" >&2
+  echo "       ./project-pipenv --check" >&2
+  exit 64
+fi
+
+command -v pyenv >/dev/null 2>&1 || fail "pyenv is not installed or not on PATH"
+command -v pipenv >/dev/null 2>&1 || fail "pipenv is not installed or not on PATH"
+[ -f "$VERSION_FILE" ] || fail "missing $VERSION_FILE"
+
+PROJECT_ENV=$(
+  awk '
+    NF {
+      if (seen) exit 2
+      print
+      seen = 1
+    }
+    END {
+      if (!seen) exit 1
+    }
+  ' "$VERSION_FILE"
+) || fail ".python-version must contain exactly one non-empty environment name"
+
+case "$PROJECT_ENV" in
+  *[!A-Za-z0-9._-]* | "")
+    fail ".python-version contains an invalid environment name: $PROJECT_ENV"
+    ;;
+esac
+
+PROJECT_VIRTUAL_ENV=$(pyenv prefix "$PROJECT_ENV" 2>/dev/null) ||
+  fail "pyenv environment '$PROJECT_ENV' does not exist"
+[ -x "$PROJECT_VIRTUAL_ENV/bin/python" ] ||
+  fail "pyenv environment '$PROJECT_ENV' has no executable bin/python"
+[ -f "$PROJECT_VIRTUAL_ENV/pyvenv.cfg" ] ||
+  fail "'$PROJECT_ENV' is not a pyenv virtualenv"
+
+export PYENV_VERSION="$PROJECT_ENV"
+export PYENV_VIRTUAL_ENV="$PROJECT_VIRTUAL_ENV"
+export VIRTUAL_ENV="$PROJECT_VIRTUAL_ENV"
+export PATH="$VIRTUAL_ENV/bin:$PATH"
+export PIPENV_PIPFILE="$PROJECT_ROOT/Pipfile"
+unset PIPENV_ACTIVE PIPENV_IGNORE_VIRTUALENVS
+
+cd "$PROJECT_ROOT"
+
+PIPENV_VIRTUAL_ENV=$(pipenv --venv 2>/dev/null) ||
+  fail "pipenv did not accept the active pyenv virtualenv"
+PROJECT_REAL=$(physical_directory "$PROJECT_VIRTUAL_ENV") ||
+  fail "cannot resolve pyenv environment: $PROJECT_VIRTUAL_ENV"
+PIPENV_REAL=$(physical_directory "$PIPENV_VIRTUAL_ENV") ||
+  fail "cannot resolve Pipenv environment: $PIPENV_VIRTUAL_ENV"
+[ "$PROJECT_REAL" = "$PIPENV_REAL" ] ||
+  fail "Pipenv selected '$PIPENV_VIRTUAL_ENV' instead of '$PROJECT_VIRTUAL_ENV'"
+
+if [ "$1" = "--check" ]; then
+  echo "Project Pipenv target is consistent."
+  echo "pyenv environment: $PROJECT_ENV"
+  echo "virtualenv: $PROJECT_VIRTUAL_ENV"
+  echo "python: $(pipenv --py)"
+  exit 0
+fi
+
+for argument in "$@"; do
+  case "$argument" in
+    run)
+      break
+      ;;
+    --rm | remove)
+      fail "pyenv owns the project virtualenv; remove it with pyenv only when explicitly intended"
+      ;;
+  esac
+done
+
+exec pipenv "$@"

@@ -12,16 +12,15 @@ Concise durable guidance for AI agents working in this repository. Keep detailed
 
 - Local setup: Use `pyenv` plus `pyenv-virtualenv`; keep a committed `.python-version` pointing to the project virtualenv once the environment is created.
 - Package manager: Pipenv. Keep both `Pipfile` and `Pipfile.lock` committed.
-- Tests: `python -m pytest`.
+- Tests: `./project-pipenv run python -m pytest`.
 
 ## Python and macOS Essentials
 
 - Use the project `pyenv-virtualenv`; never install dependencies into system Python and never run `sudo pip`.
-- Verify the active interpreter before installing or running tools with `python --version`, `which python`, and `pyenv version`.
-- `pyenv which python` should resolve under `~/.pyenv/versions/<project-env>/bin/python` while working in this repo. Depending on shell initialization, `which python` may show the pyenv shim.
-- Use `pipenv install <package>` for runtime dependencies and `pipenv install --dev <package>` for development tools.
+- Verify the environment with `pyenv version`, `pyenv which python`, and `./project-pipenv --check`.
+- Use `./project-pipenv install <package>` for runtime dependencies and `./project-pipenv install --dev <package>` for development tools.
 - Do not create or commit ad hoc `venv/` or `.venv/` directories unless the project explicitly changes workflow.
-- See `agentskb/python-macos-best-practices-agents.md` for the full Python/macOS environment runbook.
+- See `agentskb/python-environment.md` for this repository's Python environment and wrapper runbook.
 
 ## Working Rules
 
@@ -34,12 +33,12 @@ Concise durable guidance for AI agents working in this repository. Keep detailed
 ## Known Quirks
 
 - The repository uses a flat layout. Keep `[tool.setuptools.packages.find]` constrained to `opcua_blind_config*` so directories like `agentskb/` are not treated as installable packages.
-- `python -m pytest` is the documented test command. As of environment setup on 2026-06-27, the repo has no tests yet, so pytest exits with code 5 after collecting zero items.
-- Pipenv should run inside the `opcua_blind_config` pyenv-virtualenv. Avoid letting Pipenv create a separate virtualenv under `~/.local/share/virtualenvs/`.
+- `./project-pipenv run python -m pytest` is the documented test command. As of environment setup on 2026-06-27, the repo has no tests yet, so pytest exits with code 5 after collecting zero items.
+- Always use `./project-pipenv`; it forces Pipenv to reuse the `opcua_blind_config` pyenv-virtualenv in interactive and noninteractive shells.
 
 ## Knowledge Base
 
-- `agentskb/python-macos-best-practices-agents.md`: Detailed Python, pyenv, pyenv-virtualenv, and Pipenv guidance for macOS.
+- `agentskb/python-environment.md`: Repository-specific pyenv-virtualenv, Pipenv wrapper, command, and recovery guidance.
 
 Use `agentskb/` for anything that needs more detail than this file allows, including setup notes, architecture explanations, API research, recurring failure analyses, debugging transcripts, and implementation mistakes to avoid.
 

@@ -14,15 +14,15 @@ Interactive terminal app for controlling motorised window blinds via an OPC UA s
 pyenv install 3.12.11
 pyenv virtualenv 3.12.11 opcua_blind_config
 pyenv local opcua_blind_config
-pipenv sync --dev
+./project-pipenv sync --dev
 ```
 
-The committed `.python-version` should activate the `opcua_blind_config` virtualenv when you enter the repository. Verify the environment before installing or running tools:
+The committed `.python-version` selects the `opcua_blind_config` virtualenv. Verify the project command boundary before installing or running tools:
 
 ```bash
-python --version
-pyenv which python
 pyenv version
+pyenv which python
+./project-pipenv --check
 ```
 
 Expected Python version: `3.12.11`.
@@ -30,13 +30,13 @@ Expected Python version: `3.12.11`.
 Run the app from the development environment:
 
 ```bash
-blind-config
+./project-pipenv run blind-config
 ```
 
 Run tests:
 
 ```bash
-python -m pytest
+./project-pipenv run python -m pytest
 ```
 
 At the moment the repository has no tests, so pytest runs but reports that it collected zero items.
